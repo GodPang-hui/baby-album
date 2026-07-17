@@ -1,547 +1,589 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>川川的成长相册</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #fff8f3;
-      --bg-soft: #ffe8dc;
-      --accent: #ff9a8b;
-      --accent-dark: #e8786a;
-      --text: #4a3f3a;
-      --text-light: #8a7a72;
-      --white: #ffffff;
-      --shadow: 0 8px 32px rgba(232, 120, 106, 0.15);
-      --radius: 20px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>川川的成长相册</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff8f3;
+            --bg-soft: #ffe8dc;
+            --accent: #ff9a8b;
+            --accent-dark: #e8786a;
+            --text: #4a3f3a;
+            --text-light: #8a7a72;
+            --white: #ffffff;
+            --shadow: 0 8px 32px rgba(232, 120, 106, 0.15);
+            --radius: 20px;
+        }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: 'Noto Sans SC', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
 
-    /* 装饰背景 */
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+        /* 装饰背景 */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
 
-    .bg-decor span {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.35;
-      animation: float 8s ease-in-out infinite;
-    }
+        .bg-decor span {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.35;
+            animation: float 8s ease-in-out infinite;
+        }
 
-    .bg-decor span:nth-child(1) {
-      width: 300px; height: 300px;
-      background: #ffd6cc;
-      top: -80px; right: -60px;
-      animation-delay: 0s;
-    }
+        .bg-decor span:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: #ffd6cc;
+            top: -80px;
+            right: -60px;
+            animation-delay: 0s;
+        }
 
-    .bg-decor span:nth-child(2) {
-      width: 200px; height: 200px;
-      background: #c8e6f5;
-      bottom: 10%; left: -50px;
-      animation-delay: 2s;
-    }
+        .bg-decor span:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: #c8e6f5;
+            bottom: 10%;
+            left: -50px;
+            animation-delay: 2s;
+        }
 
-    .bg-decor span:nth-child(3) {
-      width: 150px; height: 150px;
-      background: #ffe0b2;
-      top: 40%; right: 5%;
-      animation-delay: 4s;
-    }
+        .bg-decor span:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            background: #ffe0b2;
+            top: 40%;
+            right: 5%;
+            animation-delay: 4s;
+        }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-20px) scale(1.05); }
-    }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px 60px;
-    }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
 
-    /* 头部 */
-    header {
-      text-align: center;
-      padding: 60px 20px 40px;
-    }
+        /* 头部 */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
 
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid var(--white);
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
 
-    header h1 {
-      font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', cursive;
-      font-size: clamp(2rem, 5vw, 3rem);
-      color: var(--accent-dark);
-      margin-bottom: 8px;
-      letter-spacing: 2px;
-    }
+        header h1 {
+            font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--accent-dark);
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
 
-    header .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-light);
-      font-weight: 300;
-    }
+        header .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
 
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-top: 28px;
-      flex-wrap: wrap;
-    }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
 
-    .stat {
-      background: var(--white);
-      padding: 16px 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
+        .stat {
+            background: var(--white);
+            padding: 16px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
 
-    .stat .num {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
+        .stat .num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
 
-    .stat .label {
-      font-size: 0.85rem;
-      color: var(--text-light);
-      margin-top: 4px;
-    }
+        .stat .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
 
-    /* 筛选标签 */
-    .filters {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
+        /* 筛选标签 */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
 
-    .filter-btn {
-      padding: 10px 22px;
-      border: 2px solid var(--bg-soft);
-      background: var(--white);
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text-light);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
+        .filter-btn {
+            padding: 10px 22px;
+            border: 2px solid var(--bg-soft);
+            background: var(--white);
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--white);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(255, 154, 139, 0.4);
-    }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(255, 154, 139, 0.4);
+        }
 
-    /* 相册网格 */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 24px;
-    }
+        /* 相册网格 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
 
-    .photo-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      animation: fadeIn 0.5s ease both;
-    }
+        .photo-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease both;
+        }
 
-    .photo-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 48px rgba(232, 120, 106, 0.25);
-    }
+        .photo-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(232, 120, 106, 0.25);
+        }
 
-    .photo-card.hidden {
-      display: none;
-    }
+        .photo-card.hidden {
+            display: none;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    .photo-wrap {
-      position: relative;
-      aspect-ratio: 4/3;
-      overflow: hidden;
-    }
+        .photo-wrap {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
 
-    .photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
+        .photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
 
-    .photo-card:hover .photo-wrap img {
-      transform: scale(1.08);
-    }
+        .photo-card:hover .photo-wrap img {
+            transform: scale(1.08);
+        }
 
-    .photo-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 4px 12px;
-      border-radius: 50px;
-      font-size: 0.75rem;
-      color: var(--accent-dark);
-      font-weight: 500;
-    }
+        .photo-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent-dark);
+            font-weight: 500;
+        }
 
-    .photo-info {
-      padding: 16px 18px 20px;
-    }
+        .photo-info {
+            padding: 16px 18px 20px;
+        }
 
-    .photo-info h3 {
-      font-size: 1rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
+        .photo-info h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
 
-    .photo-info p {
-      font-size: 0.85rem;
-      color: var(--text-light);
-      line-height: 1.5;
-    }
+        .photo-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
 
-    .photo-info .date {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
+        .photo-info .date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
 
-    /* 灯箱 */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 20, 15, 0.88);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-      padding: 20px;
-    }
+        /* 灯箱 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 15, 0.88);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 20px;
+        }
 
-    .lightbox.open {
-      opacity: 1;
-      visibility: visible;
-    }
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
 
-    .lightbox-content {
-      max-width: 900px;
-      width: 100%;
-      position: relative;
-      animation: zoomIn 0.35s ease;
-    }
+        .lightbox-content {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            animation: zoomIn 0.35s ease;
+        }
 
-    @keyframes zoomIn {
-      from { transform: scale(0.85); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
 
-    .lightbox-content img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 12px;
-      display: block;
-    }
+        .lightbox-content img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
 
-    .lightbox-caption {
-      text-align: center;
-      color: var(--white);
-      margin-top: 16px;
-      font-size: 1rem;
-    }
+        .lightbox-caption {
+            text-align: center;
+            color: var(--white);
+            margin-top: 16px;
+            font-size: 1rem;
+        }
 
-    .lightbox-caption .title {
-      font-size: 1.2rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
+        .lightbox-caption .title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
 
-    .lightbox-close {
-      position: absolute;
-      top: -48px;
-      right: 0;
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 2rem;
-      cursor: pointer;
-      opacity: 0.8;
-      transition: opacity 0.2s;
-      line-height: 1;
-    }
+        .lightbox-close {
+            position: absolute;
+            top: -48px;
+            right: 0;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            line-height: 1;
+        }
 
-    .lightbox-close:hover { opacity: 1; }
+        .lightbox-close:hover {
+            opacity: 1;
+        }
 
-    .lightbox-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: var(--white);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      font-size: 1.4rem;
-      cursor: pointer;
-      transition: background 0.2s;
-      backdrop-filter: blur(4px);
-    }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            backdrop-filter: blur(4px);
+        }
 
-    .lightbox-nav:hover { background: rgba(255, 255, 255, 0.35); }
-    .lightbox-prev { left: -60px; }
-    .lightbox-next { right: -60px; }
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
 
-    @media (max-width: 768px) {
-      .lightbox-prev { left: 8px; }
-      .lightbox-next { right: 8px; }
-    }
+        .lightbox-prev {
+            left: -60px;
+        }
 
-    /* 页脚 */
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-light);
-      font-size: 0.85rem;
-    }
+        .lightbox-next {
+            right: -60px;
+        }
 
-    footer .heart {
-      color: var(--accent);
-      animation: heartbeat 1.2s ease infinite;
-      display: inline-block;
-    }
+        @media (max-width: 768px) {
+            .lightbox-prev {
+                left: 8px;
+            }
 
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-  </style>
+            .lightbox-next {
+                right: 8px;
+            }
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        footer .heart {
+            color: var(--accent);
+            animation: heartbeat 1.2s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="bg-decor">
+<div class="bg-decor">
     <span></span><span></span><span></span>
-  </div>
+</div>
 
-  <div class="container">
+<div class="container">
     <header>
-      <img class="avatar" src="./photos/6月10日第一次见面.jpg" alt="宝宝头像">
-      <h1>川川的成长相册</h1>
-      <p class="subtitle">记录每一个珍贵瞬间 · 2026年6月10日 诞生</p>
-      <div class="stats">
-        <div class="stat">
-          <div class="num" id="photoCount">14</div>
-          <div class="label">珍贵照片</div>
+        <img class="avatar" src="./photos/6月10日第一次见面.jpg" alt="宝宝头像">
+        <h1>川川的成长相册</h1>
+        <p class="subtitle">记录每一个珍贵瞬间 · 2026年6月10日 诞生</p>
+        <div class="stats">
+            <div class="stat">
+                <div class="num" id="photoCount">14</div>
+                <div class="label">珍贵照片</div>
+            </div>
+            <div class="stat">
+                <div class="num">1</div>
+                <div class="label">成长月数</div>
+            </div>
+            <div class="stat">
+                <div class="num">∞</div>
+                <div class="label">满满的爱</div>
+            </div>
         </div>
-        <div class="stat">
-          <div class="num">1</div>
-          <div class="label">成长月数</div>
-        </div>
-        <div class="stat">
-          <div class="num">∞</div>
-          <div class="label">满满的爱</div>
-        </div>
-      </div>
     </header>
 
     <div class="filters">
-      <button class="filter-btn active" data-filter="all">全部</button>
-      <button class="filter-btn" data-filter="newborn">新生儿</button>
-      <button class="filter-btn" data-filter="monthly">满月纪念</button>
-      <button class="filter-btn" data-filter="daily">日常点滴</button>
-      <button class="filter-btn" data-filter="milestone">里程碑</button>
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="newborn">新生儿</button>
+        <button class="filter-btn" data-filter="monthly">满月纪念</button>
+        <button class="filter-btn" data-filter="daily">日常点滴</button>
+        <button class="filter-btn" data-filter="milestone">里程碑</button>
     </div>
 
     <div class="gallery" id="gallery"></div>
-  </div>
+</div>
 
-  <footer>
+<footer>
     <p>用爱记录成长 · 每一天都是奇迹 <span class="heart">♥</span></p>
-  </footer>
+</footer>
 
-  <!-- 灯箱 -->
-  <div class="lightbox" id="lightbox">
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lbClose">&times;</button>
-      <button class="lightbox-nav lightbox-prev" id="lbPrev">&#8249;</button>
-      <img id="lbImg" src="" alt="">
-      <button class="lightbox-nav lightbox-next" id="lbNext">&#8250;</button>
-      <div class="lightbox-caption">
-        <div class="title" id="lbTitle"></div>
-        <div id="lbDesc"></div>
-      </div>
+        <button class="lightbox-close" id="lbClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lbPrev">&#8249;</button>
+        <img id="lbImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lbNext">&#8250;</button>
+        <div class="lightbox-caption">
+            <div class="title" id="lbTitle"></div>
+            <div id="lbDesc"></div>
+        </div>
     </div>
-  </div>
+</div>
 
-  <script>
+<script>
     const photos = [
-      {
+        {
             "src": "./photos/6月10日第一次见面.jpg",
             "title": "6月10日 · 第一次见面",
             "desc": "第一次见面",
             "date": "2026-06-10",
             "tag": "新生儿",
             "category": "newborn"
-      },
-      {
+        },
+        {
             "src": "./photos/6月11日小手手.jpg",
             "title": "6月11日 · 小手手",
             "desc": "小手手",
             "date": "2026-06-11",
             "tag": "新生儿",
             "category": "newborn"
-      },
-      {
+        },
+        {
             "src": "./photos/6月13日出生三天.jpg",
             "title": "6月13日 · 出生三天",
             "desc": "出生三天",
             "date": "2026-06-13",
             "tag": "新生儿",
             "category": "newborn"
-      },
-      {
+        },
+        {
             "src": "./photos/6月18日洗完澡.jpg",
             "title": "6月18日 · 洗完澡",
             "desc": "洗完澡",
             "date": "2026-06-18",
             "tag": "日常",
             "category": "daily"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-蚕宝宝.jpg",
             "title": "6月22日 · 艺术照-蚕宝宝",
             "desc": "艺术照-蚕宝宝",
             "date": "2026-06-22",
             "tag": "艺术照",
             "category": "monthly"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-狗宝宝.jpg",
             "title": "6月22日 · 艺术照-狗宝宝",
             "desc": "艺术照-狗宝宝",
             "date": "2026-06-22",
             "tag": "艺术照",
             "category": "monthly"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-鹿宝宝.jpg",
             "title": "6月22日 · 艺术照-鹿宝宝",
             "desc": "艺术照-鹿宝宝",
             "date": "2026-06-22",
             "tag": "艺术照",
             "category": "monthly"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-人生第一张证件照.jpg",
             "title": "6月22日 · 艺术照-人生第一张证件照",
             "desc": "艺术照-人生第一张证件照",
             "date": "2026-06-22",
             "tag": "里程碑",
             "category": "milestone"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-圣诞节.jpg",
             "title": "6月22日 · 艺术照-圣诞节",
             "desc": "艺术照-圣诞节",
             "date": "2026-06-22",
             "tag": "艺术照",
             "category": "monthly"
-      },
-      {
+        },
+        {
             "src": "./photos/6月22日艺术照-兔宝宝.jpg",
             "title": "6月22日 · 艺术照-兔宝宝",
             "desc": "艺术照-兔宝宝",
             "date": "2026-06-22",
             "tag": "艺术照",
             "category": "monthly"
-      },
-      {
+        },
+        {
             "src": "./photos/6月28日上拍右侧脸.jpg",
             "title": "6月28日 · 上拍右侧脸",
             "desc": "上拍右侧脸",
             "date": "2026-06-28",
             "tag": "日常",
             "category": "daily"
-      },
-      {
+        },
+        {
             "src": "./photos/6月28日下拍右侧脸.jpg",
             "title": "6月28日 · 下拍右侧脸",
             "desc": "下拍右侧脸",
             "date": "2026-06-28",
             "tag": "日常",
             "category": "daily"
-      },
-      {
+        },
+        {
             "src": "./photos/7月5日发烧住院.jpg",
             "title": "7月5日 · 发烧住院",
             "desc": "发烧住院",
             "date": "2026-07-05",
             "tag": "里程碑",
             "category": "milestone"
-      },
-      {
+        },
+        {
             "src": "./photos/7月15日趴睡.jpg",
             "title": "7月15日 · 趴睡",
             "desc": "趴睡",
             "date": "2026-07-15",
             "tag": "日常",
             "category": "daily"
-      }
-];
+        }
+    ];
 
     const gallery = document.getElementById('gallery');
     const lightbox = document.getElementById('lightbox');
@@ -553,17 +595,17 @@
     let currentIndex = 0;
 
     function renderGallery() {
-      gallery.innerHTML = '';
-      const filtered = currentFilter === 'all'
-        ? photos
-        : photos.filter(p => p.category === currentFilter);
+        gallery.innerHTML = '';
+        const filtered = currentFilter === 'all'
+            ? photos
+            : photos.filter(p => p.category === currentFilter);
 
-      filtered.forEach((photo, i) => {
-        const card = document.createElement('article');
-        card.className = 'photo-card';
-        card.style.animationDelay = `${i * 0.06}s`;
-        card.dataset.index = photos.indexOf(photo);
-        card.innerHTML = `
+        filtered.forEach((photo, i) => {
+            const card = document.createElement('article');
+            card.className = 'photo-card';
+            card.style.animationDelay = `${i * 0.06}s`;
+            card.dataset.index = photos.indexOf(photo);
+            card.innerHTML = `
           <div class="photo-wrap">
             <img src="${photo.src}" alt="${photo.title}" loading="lazy">
             <span class="photo-tag">${photo.tag}</span>
@@ -574,35 +616,35 @@
             <div class="date">📅 ${photo.date}</div>
           </div>
         `;
-        card.addEventListener('click', () => openLightbox(photos.indexOf(photo)));
-        gallery.appendChild(card);
-      });
+            card.addEventListener('click', () => openLightbox(photos.indexOf(photo)));
+            gallery.appendChild(card);
+        });
 
-      visiblePhotos = filtered;
-      document.getElementById('photoCount').textContent = photos.length;
+        visiblePhotos = filtered;
+        document.getElementById('photoCount').textContent = photos.length;
     }
 
     function openLightbox(index) {
-      currentIndex = index;
-      const photo = photos[index];
-      lbImg.src = photo.src;
-      lbTitle.textContent = photo.title;
-      lbDesc.textContent = photo.desc + ' · ' + photo.date;
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
+        currentIndex = index;
+        const photo = photos[index];
+        lbImg.src = photo.src;
+        lbTitle.textContent = photo.title;
+        lbDesc.textContent = photo.desc + ' · ' + photo.date;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
     }
 
     function navigate(dir) {
-      const idx = visiblePhotos.indexOf(photos[currentIndex]);
-      let next = idx + dir;
-      if (next < 0) next = visiblePhotos.length - 1;
-      if (next >= visiblePhotos.length) next = 0;
-      openLightbox(photos.indexOf(visiblePhotos[next]));
+        const idx = visiblePhotos.indexOf(photos[currentIndex]);
+        let next = idx + dir;
+        if (next < 0) next = visiblePhotos.length - 1;
+        if (next >= visiblePhotos.length) next = 0;
+        openLightbox(photos.indexOf(visiblePhotos[next]));
     }
 
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
@@ -610,26 +652,26 @@
     document.getElementById('lbNext').addEventListener('click', () => navigate(1));
 
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+        if (e.target === lightbox) closeLightbox();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') navigate(-1);
-      if (e.key === 'ArrowRight') navigate(1);
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
     });
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderGallery();
-      });
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderGallery();
+        });
     });
 
     renderGallery();
-  </script>
+</script>
 </body>
 </html>
